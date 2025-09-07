@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Usta24 - Ro‘yxatdan o‘tish</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>Usta24</h2>
+    <form id="registerForm">
+      <input type="text" id="name" placeholder="Ismingiz" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Parol" required>
+      <select id="role">
+        <option value="usta">Usta</option>
+        <option value="mijoz">Mijoz</option>
+      </select>
+      <button type="submit">Ro‘yxatdan o‘tish</button>
+    </form>
+    <p>Akkauntingiz bormi? <a href="login.html">Kirish</a></p>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

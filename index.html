@@ -1,0 +1,511 @@
+> Anvar:
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>UstaConnect — Premium Service Marketplace (Prototype)</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#98a0b3;
+      --accent1:#6ee7b7;
+      --accent2:#60a5fa;
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --glass-border: rgba(255,255,255,0.06);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:
+        radial-gradient(800px 400px at 10% 10%, rgba(96,165,250,0.06), transparent 8%),
+        radial-gradient(700px 300px at 90% 90%, rgba(110,231,183,0.04), transparent 8%),
+        linear-gradient(180deg,#071028 0%, #071423 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px;
+    }
+
+    .app{
+      max-width:1200px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr 380px;
+      gap:24px;
+      align-items:start;
+    }
+
+    /* Header */
+    header.top{
+      grid-column:1 / -1;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:6px;
+    }
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:linear-gradient(135deg,var(--accent2),var(--accent1));
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#022140;
+      box-shadow:0 6px 28px rgba(96,165,250,0.12);
+      font-size:20px;
+    }
+    .brand .title{font-weight:700;font-size:18px}
+    .brand .sub{font-size:13px;color:var(--muted);margin-top:2px}
+
+    .actions{display:flex;gap:10px;align-items:center}
+    .btn{
+      background:linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      border:1px solid var(--glass-border);
+      color:var(--accent1);
+      padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:600;
+      transition:transform .14s ease, box-shadow .14s ease;
+      display:inline-flex;gap:8px;align-items:center;
+    }
+    .btn.primary{
+      background: linear-gradient(90deg, var(--accent2), var(--accent1));
+      color:#022140;
+      box-shadow:0 10px 30px rgba(96,165,250,0.12);
+    }
+    .btn:hover{transform:translateY(-3px)}
+    .ghost{background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.04)}
+
+    /* Left column (feed) */
+    .panel{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:18px;
+      border:1px solid var(--glass-border);
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+
+    .hero{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    .hero .left{
+      flex:1;
+    }
+    .hero h1{
+      margin:0;font-size:22px;font-weight:800;letter-spacing:-0.2px;
+    }
+    .hero p{color:var(--muted);margin-top:6px;font-size:14px}
+
+    /* Search */
+    .search{
+      margin-top:14px;
+      display:flex;gap:10px;align-items:center;
+      background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));
+      border-radius:12px;padding:10px;border:1px solid rgba(255,255,255,0.03);
+    }
+    .search input, .search select{
+      background:transparent;border:none;outline:none;color:inherit;padding:10px;font-size:14px;
+    }
+    .search .left{display:flex;gap:8px;align-items:center;flex:1}
+    .pill{background:var(--glass);padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);font-weight:600;color:var(--muted);display:flex;gap:8px;align-items:center}
+
+    /* Cards grid */
+    .grid{
+      margin-top:18px;
+      display:grid;
+
+> Anvar:
+grid-template-columns: repeat(2, 1fr);
+      gap:14px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;padding:14px;border:1px solid rgba(255,255,255,0.03);
+      display:flex;flex-direction:column;gap:10px;transition:transform .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(2,6,23,0.6)}
+    .row{display:flex;gap:12px;align-items:center}
+    .avatar{
+      width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#06b6d4);
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#041024;font-size:20px;
+      box-shadow: inset 0 -6px 20px rgba(255,255,255,0.06);
+    }
+    .meta h3{margin:0;font-size:16px}
+    .meta .muted{color:var(--muted);font-size:13px;margin-top:4px}
+    .skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .chip{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted);border:1px solid rgba(255,255,255,0.02)}
+
+    .card .price{
+      margin-left:auto;font-weight:800;color:var(--accent1);background:linear-gradient(90deg, rgba(255,255,255,0.02), transparent);padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)
+    }
+
+    .card .actions{display:flex;gap:8px;margin-top:6px}
+    .action{flex:1;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;cursor:pointer;font-weight:700}
+    .action.primary{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#021426;border:none}
+
+    /* Right column (sidebar) */
+    .sidebar{position:sticky;top:28px;display:flex;flex-direction:column;gap:14px}
+    .stats{
+      display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)
+    }
+    .stat{display:flex;flex-direction:column;gap:4px}
+    .stat strong{font-size:18px}
+    .filters{padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:var(--glass-2)}
+    .filters label{display:block;color:var(--muted);font-size:13px;margin-bottom:6px}
+    .filters input, .filters select{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+
+    /* Modal */
+    .modal-back{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.8));z-index:60;padding:20px}
+    .modal{
+      width:100%;max-width:720px;border-radius:16px;padding:20px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);
+    }
+    .modal .grid2{display:grid;grid-template-columns:1fr 220px;gap:12px}
+    textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;min-height:120px}
+    input[type="text"]{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit}
+
+    /* small screens */
+    @media (max-width:980px){
+      .app{grid-template-columns:1fr; padding:18px}
+      .grid{grid-template-columns:1fr}
+      .sidebar{position:relative;top:auto}
+      header.top{flex-direction:column;align-items:flex-start;gap:12px}
+    }
+
+    /* micro interactions */
+    .pulse{
+      position:relative;
+    }
+    .pulse::after{
+      content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 6px rgba(96,165,250,0.06);opacity:0;transition:opacity .2s ease;
+    }
+    .pulse:hover::after{opacity:1}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">U</div>
+        <div>
+          <div class="title">UstaConnect Premium</div>
+          <div class="sub">Yaqin atrofdagi professional ustalarni topish oson</div>
+        </div>
+
+> Anvar:
+</div>
+
+      <div class="actions">
+        <button class="btn ghost" id="btn-saved">Saqlanganlar</button>
+        <button class="btn" id="btn-notif">🔔</button>
+        <button class="btn primary" id="btn-create">Buyurtma yaratish</button>
+      </div>
+    </header>
+
+    <!-- Left: main feed -->
+    <section class="panel">
+      <div class="hero">
+        <div class="left">
+          <h1>Top ustalar — sifatlilik va ishonch</h1>
+          <p>Filtrlangan, reytinglangan va mijozlar baholagan ustalar. Buyurtmangizni joylang va eng yaxshi takliflarni oling.</p>
+
+          <div class="search" style="margin-top:14px;">
+            <div class="left">
+              <div class="pill">🔎 Qidirish</div>
+              <input id="q" placeholder="Nima qilish kerak? (masalan: elektrik, santexnika)" />
+            </div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="city">
+                <option value="">Shahar: Hammasi</option>
+                <option>Tashkent</option>
+                <option>Samarkand</option>
+                <option>Bukhara</option>
+              </select>
+              <button class="btn primary" id="btn-search">Qidirish</button>
+            </div>
+          </div>
+
+          <div class="grid" id="masters">
+            <!-- cards injected by JS -->
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="stats">
+            <div class="stat">
+              <span style="color:var(--muted);font-size:13px">Faol ustalar</span>
+              <strong id="stat-1">128</strong>
+            </div>
+            <div class="stat">
+              <span style="color:var(--muted);font-size:13px">O'rtacha reyting</span>
+              <strong id="stat-2">4.78</strong>
+            </div>
+            <div class="stat">
+              <span style="color:var(--muted);font-size:13px">Hududlar</span>
+              <strong id="stat-3">24</strong>
+            </div>
+          </div>
+
+          <div class="filters">
+            <label>Kasb bo'yicha filtrlash</label>
+            <select id="filter-cat">
+              <option value="">Hammasi</option>
+              <option value="electrical">Elektrik</option>
+              <option value="plumbing">Santexnika</option>
+              <option value="painting">Bo'yash</option>
+              <option value="carpentry">Dastgoh</option>
+            </select>
+
+            <label style="margin-top:10px">Minimal reyting</label>
+            <select id="filter-rating">
+              <option value="0">Hammasi</option>
+              <option value="4">4.0+</option>
+              <option value="4.5">4.5+</option>
+            </select>
+
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button class="btn" id="btn-reset">Tozalash</button>
+              <button class="btn primary" id="btn-apply">Qoʻllash</button>
+            </div>
+          </div>
+
+          <div style="padding:12px;border-radius:12px;background:var(--glass-2);border:1px solid rgba(255,255,255,0.03)">
+            <div style="font-weight:700">Premium Listing</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Ustalaringizni yuqoriga chiqarish — oyiga boshlang'ich narx.</div>
+            <button class="btn primary" style="margin-top:10px">Reklama berish</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Right column: quick actions / highlights -->
+    <section class="panel" style="display:flex;flex-direction:column;gap:14px;">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#022140">YT</div>
+        <div>
+          <div style="font-weight:800">Salom, Yusuf</div>
+          <div style="color:var(--muted);font-size:13px">Soat: 12:30 • Tashkent</div>
+        </div>
+      </div>
+
+> Anvar:
+<div style="padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(90deg, rgba(255,255,255,0.01), transparent)">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-weight:700">Yakunlangan ishlar</div>
+            <div style="color:var(--muted);font-size:13px;margin-top:6px">Oxirgi 30 kunda 42 ta muvaffaqiyatli buyurtma.</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:800;font-size:18px">42</div>
+            <div style="color:var(--muted);font-size:13px">Muvaffaqiyat</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:var(--glass-2)">
+        <div style="font-weight:700">Yaqin hududlarda</div>
+        <div style="color:var(--muted);font-size:13px;margin-top:8px">Sizning atrofingizda eng faol ustalar:</div>
+        <ul style="margin-top:8px;color:var(--muted);font-size:14px;line-height:1.6">
+          <li>Rustam — Elektrik (2 km)</li>
+          <li>Sardor — Santexnika (3.4 km)</li>
+          <li>Madina — Bo'yash (6 km)</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal: Create order -->
+  <div class="modal-back" id="modal-back" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <div>
+          <div id="modal-title" style="font-weight:800;font-size:18px">Buyurtma yaratish</div>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Ish tafsilotlarini kiriting — ustalar sizga taklif yuboradi.</div>
+        </div>
+        <button id="close-modal" class="btn ghost">✕</button>
+      </div>
+
+      <div class="grid2" style="display:grid;grid-template-columns:1fr 200px;gap:12px">
+        <div>
+          <label style="font-weight:700;font-size:13px">Sarlavha</label>
+          <input id="order-title" type="text" placeholder="Masalan: Oshxona kranini almashtirish" />
+
+          <label style="font-weight:700;font-size:13px;margin-top:10px">Tavsif</label>
+          <textarea id="order-desc" placeholder="Joriy holat, siz xohlagan natija, taqdim etiladigan asboblar..."></textarea>
+        </div>
+
+        <div>
+          <label style="font-weight:700;font-size:13px">Kategoriya</label>
+          <select id="order-cat">
+            <option value="electrical">Elektrik</option>
+            <option value="plumbing">Santexnika</option>
+            <option value="painting">Bo'yash</option>
+            <option value="carpentry">Dastgoh</option>
+          </select>
+
+          <label style="font-weight:700;font-size:13px;margin-top:10px">Shahar</label>
+          <input id="order-city" type="text" placeholder="Tashkent" />
+
+          <label style="font-weight:700;font-size:13px;margin-top:10px">Budjet (ixtiyoriy)</label>
+          <input id="order-budget" type="text" placeholder="Masalan: 50-100 $" />
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px">
+        <button class="btn ghost" id="modal-cancel">Bekor qilish</button>
+        <button class="btn primary" id="modal-submit">Buyurtma joylash</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sample dataset
+    const mastersData = [
+      { id:1, name:'Rustam Akbarov', cat:'electrical', skills:['Elektrik','Lamp o\'rnatish','Panel ishlari'], city:'Tashkent', price:'30-50$', rating:4.9, about:'10 yillik tajriba, kafolat 6 oy.'},
+      { id:2, name:'Sardor Ismoilov', cat:'plumbing', skills:['Santexnika','Kran almashtirish','Suv quvuri'], city:'Tashkent', price:'20-40$', rating:4.7, about:'Yuqori sifatli ish va tez xizmat.'},
+      { id:3, name:'Madina Xolmatova', cat:'painting', skills:['Bo\'yash','Dekor','Interyer dizayn'], city:'Samarkand', price:'15-30$', rating:4.95, about:'Interyer bo\'yashda mohir, 8 yildan ortiq.'},
+
+> Anvar:
+{ id:4, name:'Bekzod Mirzaev', cat:'carpentry', skills:['Mebel ta\'miri','Daraxt ishlari','Oyna o\'rnatish'], city:'Bukhara', price:'25-60$', rating:4.6, about:'Mustahkam va ixcham mebellar yarataman.'},
+      { id:5, name:'Nodir Yoqubov', cat:'electrical', skills:['Elektrik','Tezkor nosozliklar'], city:'Tashkent', price:'20-35$', rating:4.5, about:'Uy qurilishi va kichik montajlar.'}
+    ];
+
+    const mastersEl = document.getElementById('masters');
+    const stat1 = document.getElementById('stat-1');
+    const stat2 = document.getElementById('stat-2');
+    const stat3 = document.getElementById('stat-3');
+
+    // compute stats
+    stat1.textContent = mastersData.length;
+    stat2.textContent = (mastersData.reduce((s,m)=>s+m.rating,0)/mastersData.length).toFixed(2);
+    stat3.textContent = new Set(mastersData.map(m=>m.city)).size;
+
+    function renderMasters(list){
+      mastersEl.innerHTML = '';
+      list.forEach(m=>{
+        const card = document.createElement('div');
+        card.className = 'card pulse';
+        card.innerHTML = `
+          <div class="row">
+            <div class="avatar">${m.name.split(' ').map(s=>s[0]).slice(0,2).join('')}</div>
+            <div class="meta" style="min-width:0">
+              <div style="display:flex;align-items:center;gap:8px">
+                <h3 style="margin:0">${m.name}</h3>
+                <div style="background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:8px;border:1px solid rgba(255,255,255,0.03);font-weight:700;margin-left:auto">${m.rating} ★</div>
+              </div>
+              <div class="muted">${m.city} • ${m.about}</div>
+            </div>
+          </div>
+          <div class="skills">
+            ${m.skills.map(s=>`<div class="chip">${s}</div>`).join('')}
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="price">${m.price}</div>
+            <div style="flex:1"></div>
+            <button class="action" onclick="viewProfile(${m.id})">Profil</button>
+            <button class="action primary" onclick="hire(${m.id})">Taklif yuborish</button>
+          </div>
+        `;
+        mastersEl.appendChild(card);
+      });
+    }
+
+    renderMasters(mastersData);
+
+    // Search & filters
+    document.getElementById('btn-search').addEventListener('click', ()=>{
+      const q = (document.getElementById('q').value || '').toLowerCase().trim();
+      const city = document.getElementById('city').value;
+      const filtered = mastersData.filter(m=>{
+        const matchQ = !q⠞⠞⠵⠺⠺⠵⠟⠟⠞⠵⠵⠟⠺⠵⠞⠺⠞⠵⠺⠟⠟⠞⠺⠟⠞⠵⠞⠞⠟⠺⠟⠞⠞⠞⠞⠵⠵m.skills.join(' ').toLowerCase().includes(q) || m.about.toLowerCase().includes(q));
+        const matchCity = !city || m.city === city;
+        return matchQ && matchCity;
+      });
+      renderMasters(filtered);
+    });
+
+    document.getElementById('btn-apply').addEventListener('click', ()=>{
+      const cat = document.getElementById('filter-cat').value;
+      const rating = parseFloat(document.getElementById('filter-rating').value || 0);
+      const filtered = mastersData.filter(m => {
+        const okCat = !cat || m.cat === cat;
+        const okRating = m.rating >= rating;
+        return okCat && okRating;
+      });
+      renderMasters(filtered);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', ()=>{
+      document.getElementById('filter-cat').value='';
+      document.getElementById('filter-rating').value='0';
+      renderMasters(mastersData);
+    });
+
+    // Modal logic
+    const modalBack = document.getElementById('modal-back');
+    const btnCreate = document.getElementById('btn-create');
+    const closeModal = document.getElementById('close-modal');
+    const modalCancel = document.getElementById('modal-cancel');
+    const modalSubmit = document.getElementById('modal-submit');
+
+    btnCreate.addEventListener('click', ()=> openModal());
+    closeModal.addEventListener('click', ()=> closeModalFn());
+    modalCancel.addEventListener('click', ()=> closeModalFn());
+
+    function openModal(){ modalBack.style.display='flex'; modalBack.setAttribute('aria-hidden','false'); }
+
+> Anvar:
+function closeModalFn(){ modalBack.style.display='none'; modalBack.setAttribute('aria-hidden','true'); }
+
+    modalSubmit.addEventListener('click', ()=>{
+      const title = document.getElementById('order-title').value.trim();
+      const desc = document.getElementById('order-desc').value.trim();
+      const cat = document.getElementById('order-cat').value;
+      const city = document.getElementById('order-city').value.trim();
+      const budget = document.getElementById('order-budget').value.trim();
+      if(!title⠟⠟⠺⠺⠺⠵⠟⠵⠟!cat || !city){ alert('Iltimos barcha majburiy maydonlarni to‘ldiring.'); return; }
+      // In real app, POST to API. Here show confirmation and clear.
+      alert('Buyurtma joylandi! Ustalar sizga taklif yuborishadi.\n\nSarlavha: ' + title + (budget ? '\nBudjet: '+budget : ''));
+      document.getElementById('order-title').value='';
+      document.getElementById('order-desc').value='';
+      document.getElementById('order-city').value='';
+      document.getElementById('order-budget').value='';
+      closeModalFn();
+    });
+
+    // actions for cards
+    function viewProfile(id){
+      const m = mastersData.find(x=>x.id===id);
+      if(!m) return;
+      const info = ${m.name}\nKasb: ${m.skills.join(', ')}\nShahar: ${m.city}\nReyting: ${m.rating}\nNarx: ${m.price}\n\n${m.about};
+      alert(info);
+    }
+    function hire(id){
+      const m = mastersData.find(x=>x.id===id);
+      if(!m) return;
+      const msg = prompt(`Taklif matnini yozing (${m.name} ga):`, `Salom ${m.name}, men sizni ishga taklif qilmoqchiman...`);
+      if(msg) alert('Taklif yuborildi (simulyatsiya). Usta javobini kuting!');
+    }
+
+    // small interactions: saved / notif
+    document.getElementById('btn-saved').addEventListener('click', ()=> alert('Saqlanganlar — bo\'sh (simulyatsiya).'));
+    document.getElementById('btn-notif').addEventListener('click', ()=> alert('Bildirishnomalar yo\'q.'));
+
+    // keyboard: Esc closes modal
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModalFn(); });
+  </script>
+</body>
+</html>
+
